@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "ROJECO 喂食器",
+    "step": {
+      "user": {
+        "title": "连接 ROJECO 喂食器",
+        "description": "喂食器通过局域网本地直控（涂鸦协议 3.4，TCP 6668）。请填写从涂鸦 IoT 平台、`tinytuya wizard` 或路由器中获取的设备 ID 与 localKey。",
+        "data": {
+          "address": "IP 地址",
+          "device_id": "设备 ID",
+          "local_key": "Local Key",
+          "protocol_version": "协议版本"
+        },
+        "data_description": {
+          "address": "喂食器的 IPv4 地址或主机名，需保证 6668 端口可达。",
+          "device_id": "涂鸦设备 ID（devId），共 20 位字符。",
+          "local_key": "设备密钥，共 16 位字符。",
+          "protocol_version": "2L 喂食器使用 3.4；仅当数据点无法解密时才尝试 3.3。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接喂食器，请检查 IP 地址、网络以及 6668 端口是否开放。",
+      "invalid_auth": "设备拒绝了该 Local Key，请重新获取本设备的 Local Key。",
+      "unknown": "发生未知错误，详情请查看 Home Assistant 日志。"
+    },
+    "abort": {
+      "already_configured": "该喂食器已完成配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROJECO 喂食器选项",
+        "description": "设置 Home Assistant 读取设备全部数据点的间隔。每次轮询都会建立本地 TCP 连接，间隔过短会增加设备负担。",
+        "data": {
+          "scan_interval": "轮询间隔（秒）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "quick_feed": {
+        "name": "快速喂食"
+      }
+    },
+    "number": {
+      "portions": {
+        "name": "喂食份数"
+      }
+    },
+    "sensor": {
+      "feed_state": {
+        "name": "运行状态"
+      },
+      "battery": {
+        "name": "电量"
+      },
+      "feed_report": {
+        "name": "喂食上报"
+      },
+      "fault": {
+        "name": "故障"
+      }
+    },
+    "binary_sensor": {
+      "charging": {
+        "name": "充电中"
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "指示灯"
+      },
+      "slow_feed": {
+        "name": "慢放喂食"
+      }
+    }
+  },
+  "exceptions": {
+    "communication_failed": {
+      "message": "喂食器未接受该指令：{error}"
+    },
+    "feed_failed": {
+      "message": "喂食失败：{error}"
+    }
+  }
+}

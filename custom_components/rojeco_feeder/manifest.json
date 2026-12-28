@@ -1,0 +1,14 @@
+{
+  "domain": "rojeco_feeder",
+  "name": "ROJECO Feeder",
+  "codeowners": ["@songjingcn"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/songjingcn/rojeco_feeder#readme",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/songjingcn/rojeco_feeder/issues",
+  "loggers": ["tinytuya"],
+  "requirements": ["tinytuya>=1.13.1"],
+  "version": "1.0.0"
+}

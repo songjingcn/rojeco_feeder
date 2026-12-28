@@ -1,0 +1,8 @@
+{
+  "name": "ROJECO Feeder",
+  "content_in_root": false,
+  "country": ["CN"],
+  "homeassistant": "2024.4.0",
+  "render_readme": true,
+  "zip_release": false
+}

@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "ROJECO Feeder",
+    "step": {
+      "user": {
+        "title": "Connect to your ROJECO feeder",
+        "description": "The feeder is controlled locally over the LAN (Tuya protocol 3.4, TCP 6668). Enter the device id and local key as read from the Tuya IoT platform, `tinytuya wizard` or your router.",
+        "data": {
+          "address": "IP address",
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "protocol_version": "Protocol version"
+        },
+        "data_description": {
+          "address": "IPv4 address or host name of the feeder. Port 6668 must be reachable.",
+          "device_id": "The 20 character Tuya device id (devId).",
+          "local_key": "The 16 character AES key of the device.",
+          "protocol_version": "3.4 for the 2L feeder. Use 3.3 only when the DP values cannot be decrypted."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the feeder. Check the IP address, the network and that port 6668 is open.",
+      "invalid_auth": "The local key was rejected by the device. Re-read the local key of this device.",
+      "unknown": "Unexpected error, see the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This feeder is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ROJECO Feeder options",
+        "description": "How often Home Assistant reads all data points from the feeder. Each poll opens a local TCP connection, so very short intervals put load on the device.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "quick_feed": {
+        "name": "Quick feed"
+      }
+    },
+    "number": {
+      "portions": {
+        "name": "Portions per feed"
+      }
+    },
+    "sensor": {
+      "feed_state": {
+        "name": "Feed state"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "feed_report": {
+        "name": "Feed report"
+      },
+      "fault": {
+        "name": "Fault"
+      }
+    },
+    "binary_sensor": {
+      "charging": {
+        "name": "Charging"
+      }
+    },
+    "switch": {
+      "light": {
+        "name": "Indicator light"
+      },
+      "slow_feed": {
+        "name": "Slow feed"
+      }
+    }
+  },
+  "exceptions": {
+    "communication_failed": {
+      "message": "The feeder did not accept the command: {error}"
+    },
+    "feed_failed": {
+      "message": "Feeding failed: {error}"
+    }
+  }
+}
