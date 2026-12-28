@@ -171,3 +171,14 @@ rojeco_feeder/
 - 本项目按「现状」提供，不附带任何明示或暗示的担保；因使用本集成导致的数据丢失、设备异常或
   宠物喂养事故，作者不承担责任。
 *（内容由AI生成，仅供参考）*
+
+## License
+
+本项目采用 [MIT License](LICENSE)。
+
+## 贡献
+
+欢迎提交 issue 与 pull request。请注意：
+
+- 不要在 issue / PR 中粘贴你的 Local Key、设备 ID 或任何内网地址；
+- 提交前请确认 `python -m py_compile` 通过，且未引入新的第三方依赖而不更新 `manifest.json` 的 `requirements`。
